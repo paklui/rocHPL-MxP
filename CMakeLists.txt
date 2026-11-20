@@ -114,6 +114,10 @@ if (HIP_VERSION VERSION_GREATER_EQUAL "6.5")
   set(TARGETS "${TARGETS};gfx950")
 endif()
 
+if(HPLMXP_GPU_TARGETS)
+  set(TARGETS "${HPLMXP_GPU_TARGETS}")
+endif()
+
 foreach(target ${TARGETS})
   list(APPEND HIP_HIPCC_FLAGS "--offload-arch=${target}")
 endforeach()
