@@ -1,6 +1,9 @@
 
 #include "hplmxp.hpp"
 
+bool HPLMXP_gemmNT_bf16(const int, const int, const int, const float, const __half*, const int,
+                        const __half*, const int, const float, float*, const int);
+
 template <>
 void HPLMXP_gemmNT(const int     m,
                    const int     n,
@@ -89,6 +92,7 @@ void HPLMXP_gemmNT(const int     m,
                    const float   beta,
                    float*        c,
                    const int     ldc) {
+  if(HPLMXP_gemmNT_bf16(m, n, k, alpha, a, lda, b, ldb, beta, c, ldc)) return;
   ROCBLAS_CHECK(rocblas_gemm_ex(blas_hdl,
                                 rocblas_operation_none,
                                 rocblas_operation_transpose,
